@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090823-242D-DDMOGThreeCyclesFiveAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $p=3$ and $s=5$ in Question 1.10, let $L\\ge 3$ be the common length of three vertex-disjoint directed cycles. A length is feasible if the cycles form a five-node ornament on some finite difference distance magic oriented base under the unshifted weighted sum in Definitions 1.4–1.5. Prove that the minimum feasible length is $7$, including a witness at $L=7$ and a lower bound $L\\ge 7$ for every feasible length.",
+          "title": "Minimum common length of three directed cycles with five attachment vertices",
+          "value": "Determines the sharp common length for $p=3$ and $s=5$. The minimum $L=7$ is attained on a base of order $n=5$. The lower bound holds across all finite labeled bases and uses the sizes of balanced weight classes and the sum of consecutive labels."
+        },
+        "zh": {
+          "statement": "取问题 1.10 的 $p=3$ 和 $s=5$。设 $L\\ge 3$ 为三个顶点互不相交的有向循环的共同长度。若这些循环可按定义 1.4–1.5 的零平移加权和附着于某个有限的差值距离幻和有向底图，构成五附着点装饰，则称该长度可行。证明最小可行长度是 $7$，即给出 $L=7$ 的构造，并证明每个可行长度均满足 $L\\ge 7$。",
+          "title": "三个有向循环构成五附着点装饰的最小共同长度",
+          "value": "确定 $p=3$ 与 $s=5$ 时共同循环长度的精确最小值。阶为 $n=5$ 的底图达到最小长度 $L=7$。下界对所有有限标号底图成立，来自平衡权重类的大小及连续标签的总和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 3 and s = 5, with the unshifted attachment in Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Theorem 1.6 and Table 1 give a length-seven construction with five attachment vertices using four cycles. TrureTuring's fixed declaration threeCycles_fiveNode_minimum proves attainment at length seven and excludes every shorter length for the three-cycle case.",
+        "revision": "020c68ec94ef643c436db6aa12619e6eee1f4ce4",
+        "sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9"
+      },
+      "state": "preparing",
+      "target_digest": "47d523cea91ae8172c30adbe9ac6d864b7925de57e3d54421bb4cc0abc0b2373"
+    }
+  }
 }
