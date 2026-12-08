@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths 0, 1 and 2 are outside the domain.",
+      "clause": "cycle-family",
+      "conclusion": "The ornament has exactly 3L vertices in three disjoint directed cycles.",
+      "definitions": "The first coordinate selects the cycle and the second runs cyclically through its L vertices.",
+      "dependencies": "Mathlib Fin provides modular cycle positions and Fintype.card counts all positions across the three cycles.",
+      "hypotheses": "feasibleLengths requires 3 ≤ L, so predecessor and successor are distinct and the consistently directed cycles are oriented.",
+      "nonvacuity": "Fin 3 × Fin 7 has 21 distinct ornament vertices.",
+      "quantifiers": "The length varies over natural numbers and all three cycles have that common length.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1, Question 1.10, fix p = 3 and s = 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five distinct positive attachment labels force n ≥ 5.",
+      "clause": "consecutive-labels",
+      "conclusion": "The label ranges of base and ornament combine into the consecutive labeling in equation (1).",
+      "definitions": "The integer offsets take every value from 1 through 3L once. Adding n gives the ornament labels.",
+      "dependencies": "Mathlib Set.BijOn, Set.Icc and Fintype.card.",
+      "hypotheses": "The finite base uses the labels 1 through n and can be realized for any n by the consecutively labeled edgeless graph.",
+      "nonvacuity": "The length-seven witness at n = 5 uses each label from 6 through 26.",
+      "quantifiers": "Each feasible length admits one n and one global bijection over all three cycles.",
+      "scope_and_credit": "Definition 1.5 and equation (1) prescribe consecutive ornament labels for the chosen base order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Subtraction and addition in Fin L wrap at the ends of each cycle.",
+      "clause": "signed-weight",
+      "conclusion": "At shift zero a positive weight a creates x → v_a and a negative weight −a creates v_a → x.",
+      "definitions": "The signed weight is the label of the incoming neighbor minus that of the outgoing neighbor. The two shifts by n cancel.",
+      "dependencies": "Mathlib modular arithmetic on Fin and subtraction on ℤ.",
+      "hypotheses": "L ≥ 3 and the labels are injective, so every internal weight is nonzero.",
+      "nonvacuity": "In the first witness row, the vertex labeled 6 has predecessor 10 and successor 7, giving weight 3.",
+      "quantifiers": "The formula applies to each vertex in each of the three cycles.",
+      "scope_and_credit": "The sign convention comes from Definition 1.1. The cross-arc rule is Definition 1.4 at shift zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A class of magnitude zero contributes no attachment in Definition 1.4 and cannot occur for these labeled cycles.",
+      "clause": "five-attachment-vertices",
+      "conclusion": "The five distinct magnitudes correspond bijectively to the five used attachment vertices.",
+      "definitions": "attachmentLabels takes the image of the absolute internal weight and erases zero. Each positive magnitude determines a unique base vertex.",
+      "dependencies": "Mathlib Finset.image, erase and card. The weighted-join correspondence is proved in TrureTuring WeightedSum.exists_cycleLabelAt_iff_attachment.",
+      "hypotheses": "Distinct consecutive base labels and the magnitude bound permit one cross arc per ornament vertex.",
+      "nonvacuity": "The three length-seven rows use magnitudes 1 through 5, so all five vertices of the witness base are used.",
+      "quantifiers": "Each feasible witness uses exactly five base labels. Every active label is bounded by the witness base order.",
+      "scope_and_credit": "Definitions 1.4 and 1.5 relate cross-arc incidence to exact attachment counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sums vanish at unused sites. An active class contains both signs and at least three distinct labels because all labels are positive.",
+      "clause": "actual-label-balance",
+      "conclusion": "Base vertices retain weight zero exactly when the actual label sums match. Unused vertices retain their original weights.",
+      "definitions": "labelSum totals n + offset x over a signed weight class. The two sides contribute incoming and outgoing labels at the corresponding base vertex.",
+      "dependencies": "Mathlib filtered sums on integers and the unshifted weighted-join correspondence.",
+      "hypotheses": "In a DDM labeling the common weight is zero because the label-weighted sum over vertices cancels on every arc and the labels are positive. An eligible cross arc cancels the internal weight of its ornament vertex.",
+      "nonvacuity": "In the witness the five pairs of signed sums are equal with respective values 25, 33, 22, 44 and 44.",
+      "quantifiers": "The equality holds at every active magnitude in a single witness with one shared n.",
+      "scope_and_credit": "Theorem 1.7 gives the sufficient condition. Necessity follows by computing the base vertices’ cross-arc contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five balanced classes require at least 15 vertices. Fifteen distinct labels force an impossible sum bound for n ≥ 5, and the total at L = 6 is the odd integer 18n + 171.",
+      "clause": "attained-minimum",
+      "conclusion": "Length seven is attained and lengths three through six are excluded.",
+      "definitions": "IsLeast asserts membership of 7 in the set of feasible lengths and a lower bound of 7 for that set.",
+      "dependencies": "Mathlib IsLeast. The fixed TrureTuring declaration proves the graph-theoretic minimum and the adapter transfers feasibility in both directions.",
+      "hypotheses": "Feasible lengths use the zero-shift join and precisely five attachment vertices for p = 3.",
+      "nonvacuity": "Three cyclic rows at n = 5 give 21 cycle arcs and 21 cross arcs with zero weight at all 26 vertices.",
+      "quantifiers": "Attainment is existential over bases and labels. The lower bound quantifies over every feasible common length, with arbitrary finite base and labeling.",
+      "scope_and_credit": "Theorem 1.6 and Table 1 concern four cycles. TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the p = 3, s = 5 minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a368b422c78436bd0d03dc0ca828225fabd9bf6651e7f4a96e227c12362c0531",
+  "repository": "lean4human/L4H-20261208-090823-242D-DDMOGThreeCyclesFiveAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-zvaA-nxofYa7KlX9w7ptBA-ZFCwjUKbakOui4v9yt6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean both fix p = 3, exactly five attachment vertices and the unshifted weighted-sum definition from Question 1.10. The exact label range, cross-arc directions and balance of actual labels yield both directions of the correspondence for any feasible length. The edgeless base realizes any proposed order, while a witness on any labeled finite oriented DDM base yields arithmetic data with its order. Definitions 1.4–1.5 and Theorem 1.7 support the correspondence. Table 1 concerns p = 4, and the other examples in §2 use different parameters. The paper poses Question 1.10 without settling this parameter pair. The fixed TrureTuring theorem proves both attainment and the lower bound.",
+  "source_digest": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9",
+  "target_id": "proposition"
+}

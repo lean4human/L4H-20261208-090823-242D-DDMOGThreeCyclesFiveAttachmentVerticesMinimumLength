@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $p=3$ and $s=5$ in Question 1.10, let $L\\ge 3$ be the common length of three vertex-disjoint directed cycles.",
+      "id": "cycle-family",
+      "lean_fragment": "abbrev FiveNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three cycles are consistently directed and together use one bijection $h$ onto $\\{n+1,\\ldots,n+3L\\}$.",
+      "id": "consecutive-labels",
+      "lean_fragment": "Set.BijOn offset Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w(x)=h(\\operatorname{pred}x)-h(\\operatorname{succ}x)$ for the internal weight at a cycle vertex.",
+      "id": "signed-weight",
+      "lean_fragment": "offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly five distinct base vertices are incident to cross arcs and the combined labeling has weight zero at every vertex.",
+      "id": "five-attachment-vertices",
+      "lean_fragment": "(FiveNodeThreeCycles.attachmentLabels offset).card = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such $a$ the actual labels satisfy $\\sum_{w(x)=a} h(x)=\\sum_{w(x)=-a} h(x)$.",
+      "id": "actual-label-balance",
+      "lean_fragment": "FiveNodeThreeCycles.labelSum n offset (-a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the minimum feasible length is $7$, including a witness at $L=7$ and a lower bound $L\\ge 7$ for every feasible length.",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast FiveNodeThreeCycles.feasibleLengths 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-020c68ec94ef643c436db6aa12619e6eee1f4ce4",
+  "reading": {
+    "en": {
+      "contribution": "For three disjoint directed cycles and exactly five attachment vertices, the minimum common length is seven. An edgeless base on five vertices attains it, and the lower bound holds across all finite consecutively DDM-labeled oriented bases.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.10 in arXiv:2611.10196v1. Theorem 1.6 records the earlier four-cycle construction of Aceska, Lort and Ripperger. The fixed TrureTuring declaration establishes the three-cycle case.",
+      "motivation": "Question 1.10 asks how short the cycles can be when the cycle count and the number of attachment vertices are prescribed.",
+      "statement": "For $p=3$ and $s=5$ in Question 1.10, let $L\\ge 3$ be the common length of three vertex-disjoint directed cycles. A length is feasible if the cycles form a five-node ornament on some finite difference distance magic oriented base under the unshifted weighted sum in Definitions 1.4–1.5. Prove that the minimum feasible length is $7$, including a witness at $L=7$ and a lower bound $L\\ge 7$ for every feasible length.",
+      "title": "Minimum common length of three directed cycles with five attachment vertices"
+    },
+    "zh": {
+      "contribution": "三个不交的有向循环恰使用五个附着顶点时，最小共同长度是七。五顶点无边底图达到该值，下界对所有带连续差值距离幻和标号的有限有向底图成立。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。定理 1.6 转引 Aceska、Lort 和 Ripperger 的四循环构造。固定版本的 TrureTuring 声明确立三循环特例。",
+      "motivation": "问题 1.10 问在给定循环个数和附着顶点个数时，共同循环长度最小是多少。",
+      "statement": "取问题 1.10 的 $p=3$ 和 $s=5$。设 $L\\ge 3$ 为三个顶点互不相交的有向循环的共同长度。若这些循环可按定义 1.4–1.5 的零平移加权和附着于某个有限的差值距离幻和有向底图，构成五附着点装饰，则称该长度可行。证明最小可行长度是 $7$，即给出 $L=7$ 的构造，并证明每个可行长度均满足 $L\\ge 7$。",
+      "title": "三个有向循环构成五附着点装饰的最小共同长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090823-242D-DDMOGThreeCyclesFiveAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "L < 3 is outside the directed simple-cycle domain. Five distinct magnitudes force n ≥ 5. At length seven, total label sum 21n + 231 excludes even n.",
+    "correspondence": {
+      "conclusion": "IsLeast asserts attainment at L = 7 and a uniform lower bound for every feasible common length.",
+      "correspondence": "Any witnessed join gives offsets by subtracting n and the base balances by its zero weights. Conversely, one can take the edgeless base of order n, add the signed weighted-sum arcs, and check that internal ornament weights cancel and all base weights remain zero.",
+      "definitions": "Fin 3 × Fin L represents three disjoint directed cycles. The internal weight is predecessor minus successor. The magnitude image is precisely the set of base labels used for attachment.",
+      "hypotheses": "L ≥ 3 with a finite oriented base whose given DDM labeling uses 1 through n. The ornament has one consecutive labeling by n + 1 through n + 3L. Every nonzero weight magnitude is at most n, and each opposite-sign pair of classes has equal sums of actual labels.",
+      "reviewer": "site-review-zvaA-nxofYa7KlX9w7ptBA-ZFCwjUKbakOui4v9yt6U",
+      "scope": "This is the p = 3, s = 5 subquestion with existence on some base. For L = 7, even base orders are excluded by the odd total of the ornament labels, despite the general transfer assertion following Definition 1.5.",
+      "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10, with p = 3 and s = 5. Definitions 1.4–1.5 and equation (1) specify the unshifted weighted sum."
+    },
+    "dependencies": "The frozen target imports Mathlib. The independent solution check uses the fixed TrureTuring threeCycles_fiveNode_minimum and exists_cycleLabelAt_iff_attachment declarations.",
+    "domains": "Natural lengths and base orders, signed integer weights, finite oriented graphs, exact consecutive label ranges and no shift in the weighted sum.",
+    "nonvacuity": "At n = 5 the cyclic rows are (6,7,9,12,11,8,10), (13,25,14,21,16,18,20) and (15,26,19,22,24,17,23). Weight magnitudes 1 through 5 have the same label sum on each sign side.",
+    "preparer": "site-publication-020c68ec94ef643c436db6aa12619e6eee1f4ce4",
+    "reviewer": "site-review-zvaA-nxofYa7KlX9w7ptBA-ZFCwjUKbakOui4v9yt6U",
+    "source_sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9",
+    "target_digest": "47d523cea91ae8172c30adbe9ac6d864b7925de57e3d54421bb4cc0abc0b2373"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 3 and s = 5, with the unshifted attachment in Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Theorem 1.6 and Table 1 give a length-seven construction with five attachment vertices using four cycles. TrureTuring's fixed declaration threeCycles_fiveNode_minimum proves attainment at length seven and excludes every shorter length for the three-cycle case.",
+    "revision": "020c68ec94ef643c436db6aa12619e6eee1f4ce4",
+    "sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9"
+  },
+  "source_digest": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9",
+  "sources": {
+    "README.md": {
+      "sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev FiveNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L\n\n/-- The common base-order shift cancels in the predecessor minus successor label. -/\ndef FiveNodeThreeCycles.cycleWeight {L : ℕ} [NeZero L]\n    (offset : FiveNodeThreeCycles.Positions L → ℤ)\n    (x : FiveNodeThreeCycles.Positions L) : ℤ :=\n  offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)\n\n/-- Each distinct nonzero magnitude is the label of an attachment vertex. -/\ndef FiveNodeThreeCycles.attachmentLabels {L : ℕ} [NeZero L]\n    (offset : FiveNodeThreeCycles.Positions L → ℤ) : Finset ℤ :=\n  (Finset.univ.image fun x => |FiveNodeThreeCycles.cycleWeight offset x|).erase 0\n\n/-- Sum the actual ornament labels of the vertices of signed internal weight a. -/\ndef FiveNodeThreeCycles.labelSum {L : ℕ} [NeZero L] (n : ℕ)\n    (offset : FiveNodeThreeCycles.Positions L → ℤ) (a : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => FiveNodeThreeCycles.cycleWeight offset x = a),\n    ((n : ℤ) + offset x)\n\n/-- Common lengths at which three consistently directed disjoint cycles form\na five-node ornament for some consecutively DDM-labeled base of order n. -/\ndef FiveNodeThreeCycles.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (n : ℕ) (offset : FiveNodeThreeCycles.Positions L → ℤ),\n      Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (FiveNodeThreeCycles.Positions L) : ℤ)) ∧\n      (FiveNodeThreeCycles.attachmentLabels offset).card = 5 ∧\n      ∀ a ∈ FiveNodeThreeCycles.attachmentLabels offset,\n        a ≤ (n : ℤ) ∧\n          FiveNodeThreeCycles.labelSum n offset a =\n            FiveNodeThreeCycles.labelSum n offset (-a)}\n\n/-- Length seven is attained and every feasible common length is at least seven. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast FiveNodeThreeCycles.feasibleLengths 7\n",
+    "state": "preparing",
+    "target_digest": "47d523cea91ae8172c30adbe9ac6d864b7925de57e3d54421bb4cc0abc0b2373"
+  },
+  "target_id": "proposition"
+}
