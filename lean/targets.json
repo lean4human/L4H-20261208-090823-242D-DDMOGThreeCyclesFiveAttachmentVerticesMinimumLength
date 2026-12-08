@@ -24,6 +24,30 @@
           "value": "确定 $p=3$ 与 $s=5$ 时共同循环长度的精确最小值。阶为 $n=5$ 的底图达到最小长度 $L=7$。下界对所有有限标号底图成立，来自平衡权重类的大小及连续标签的总和。"
         }
       },
+      "review": {
+        "boundary_cases": "L < 3 is outside the directed simple-cycle domain. Five distinct magnitudes force n ≥ 5. At length seven, total label sum 21n + 231 excludes even n.",
+        "correspondence": {
+          "conclusion": "IsLeast asserts attainment at L = 7 and a uniform lower bound for every feasible common length.",
+          "correspondence": "Any witnessed join gives offsets by subtracting n and the base balances by its zero weights. Conversely, one can take the edgeless base of order n, add the signed weighted-sum arcs, and check that internal ornament weights cancel and all base weights remain zero.",
+          "definitions": "Fin 3 × Fin L represents three disjoint directed cycles. The internal weight is predecessor minus successor. The magnitude image is precisely the set of base labels used for attachment.",
+          "hypotheses": "L ≥ 3 with a finite oriented base whose given DDM labeling uses 1 through n. The ornament has one consecutive labeling by n + 1 through n + 3L. Every nonzero weight magnitude is at most n, and each opposite-sign pair of classes has equal sums of actual labels.",
+          "reviewer": "site-review-zvaA-nxofYa7KlX9w7ptBA-ZFCwjUKbakOui4v9yt6U",
+          "scope": "This is the p = 3, s = 5 subquestion with existence on some base. For L = 7, even base orders are excluded by the odd total of the ornament labels, despite the general transfer assertion following Definition 1.5.",
+          "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10, with p = 3 and s = 5. Definitions 1.4–1.5 and equation (1) specify the unshifted weighted sum."
+        },
+        "dependencies": "The frozen target imports Mathlib. The independent solution check uses the fixed TrureTuring threeCycles_fiveNode_minimum and exists_cycleLabelAt_iff_attachment declarations.",
+        "domains": "Natural lengths and base orders, signed integer weights, finite oriented graphs, exact consecutive label ranges and no shift in the weighted sum.",
+        "evidence": {
+          "audit_sha256": "2de089e1077211b20388fb3e89a6a12cdc868193d841f29bb1a12859f60c08e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a368b422c78436bd0d03dc0ca828225fabd9bf6651e7f4a96e227c12362c0531"
+        },
+        "nonvacuity": "At n = 5 the cyclic rows are (6,7,9,12,11,8,10), (13,25,14,21,16,18,20) and (15,26,19,22,24,17,23). Weight magnitudes 1 through 5 have the same label sum on each sign side.",
+        "preparer": "site-publication-020c68ec94ef643c436db6aa12619e6eee1f4ce4",
+        "reviewer": "site-review-zvaA-nxofYa7KlX9w7ptBA-ZFCwjUKbakOui4v9yt6U",
+        "source_sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9",
+        "target_digest": "47d523cea91ae8172c30adbe9ac6d864b7925de57e3d54421bb4cc0abc0b2373"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "020c68ec94ef643c436db6aa12619e6eee1f4ce4",
         "sha256": "584bb235eb330a8d9b9ae75ae629c1fcddf522a081fb80fe7b1327aadd8aacc9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "47d523cea91ae8172c30adbe9ac6d864b7925de57e3d54421bb4cc0abc0b2373"
     }
   }
